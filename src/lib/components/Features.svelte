@@ -40,13 +40,11 @@
 			{#each features as feature}
 				<div class="card group">
 					{#if feature.icon}
+						{@const Icon = feature.icon}
 						<div
 							class="w-12 h-12 rounded-lg bg-primary/10 dark:bg-primary/20 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors"
 						>
-							<svelte:component
-								this={feature.icon}
-								class="w-6 h-6 text-primary"
-							/>
+							<Icon class="w-6 h-6 text-primary" />
 						</div>
 					{/if}
 					<h3 class="text-xl font-semibold mb-2">{feature.title}</h3>

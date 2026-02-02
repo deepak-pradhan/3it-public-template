@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	plugins: [tailwindcss(), sveltekit()],
 	server: {
-		port: 5200
+		port: 5051, // 3it.services.templates public
+		strictPort: true
 	}
 });

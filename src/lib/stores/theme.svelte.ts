@@ -1,20 +1,24 @@
 import { browser } from '$app/environment';
 
+function getInitialTheme(): 'light' | 'dark' {
+	if (!browser) return 'light';
+	const stored = localStorage.getItem('theme') as 'light' | 'dark' | null;
+	if (stored) return stored;
+	return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function applyTheme(value: 'light' | 'dark') {
+	if (browser) {
+		document.documentElement.classList.toggle('dark', value === 'dark');
+		localStorage.setItem('theme', value);
+	}
+}
+
 function createThemeStore() {
-	let theme = $state<'light' | 'dark'>('light');
+	let theme = $state<'light' | 'dark'>(getInitialTheme());
 
 	if (browser) {
-		const stored = localStorage.getItem('theme');
-		const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-		theme = (stored as 'light' | 'dark') || (prefersDark ? 'dark' : 'light');
 		applyTheme(theme);
-	}
-
-	function applyTheme(value: 'light' | 'dark') {
-		if (browser) {
-			document.documentElement.classList.toggle('dark', value === 'dark');
-			localStorage.setItem('theme', value);
-		}
 	}
 
 	return {
@@ -22,12 +26,13 @@ function createThemeStore() {
 			return theme;
 		},
 		toggle() {
-			theme = theme === 'light' ? 'dark' : 'light';
-			applyTheme(theme);
+			const newTheme = theme === 'light' ? 'dark' : 'light';
+			theme = newTheme;
+			applyTheme(newTheme);
 		},
 		set(value: 'light' | 'dark') {
 			theme = value;
-			applyTheme(theme);
+			applyTheme(value);
 		}
 	};
 }
